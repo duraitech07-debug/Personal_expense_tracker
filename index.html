@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("expense_tracker_theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Personal Expense Tracker</h1>
+        <p class="subtitle">Track daily spending, monthly budgets, and category totals locally</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="btn-outline">Dark Mode</button>
+        <button type="button" id="export-csv-btn" class="btn-primary">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Month & Budget Controls -->
+    <section class="card controls-bar">
+      <div class="control-group">
+        <label for="month-filter">Selected Month</label>
+        <input type="month" id="month-filter">
+      </div>
+      <form id="budget-form" class="budget-inline">
+        <div class="control-group">
+          <label for="budget-input">Monthly Budget (&#8377;)</label>
+          <input type="number" id="budget-input" min="0" step="100" placeholder="e.g. 10000">
+        </div>
+        <button type="submit" class="btn-primary">Save Budget</button>
+      </form>
+    </section>
+
+    <!-- KPI Summary Cards -->
+    <section class="stats-grid" aria-label="Monthly Summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Spent</span>
+        <strong id="stat-spent" class="stat-value">&#8377;0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Monthly Budget</span>
+        <strong id="stat-budget" class="stat-value">&#8377;0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Remaining</span>
+        <strong id="stat-remaining" class="stat-value">&#8377;0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Transactions</span>
+        <strong id="stat-count" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Budget Usage Bar -->
+    <section class="card">
+      <div class="budget-header">
+        <h2>Budget Progress</h2>
+        <span id="budget-status-text" class="muted">0% used</span>
+      </div>
+      <div class="progress-track">
+        <div id="budget-progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Grid: Add Form + Category Breakdown -->
+    <section class="two-col">
+      <div class="card">
+        <h2>Add Expense</h2>
+        <form id="expense-form" class="stack-form">
+          <div class="form-group">
+            <label for="exp-title">Item / Description *</label>
+            <input type="text" id="exp-title" required placeholder="e.g. Bus Pass, Lunch, Textbook">
+          </div>
+          <div class="inline-two">
+            <div class="form-group">
+              <label for="exp-amount">Amount (&#8377;) *</label>
+              <input type="number" id="exp-amount" min="1" step="0.01" required placeholder="250">
+            </div>
+            <div class="form-group">
+              <label for="exp-category">Category *</label>
+              <select id="exp-category" required>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Bills">Bills</option>
+                <option value="Study">Study</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="inline-two">
+            <div class="form-group">
+              <label for="exp-date">Date *</label>
+              <input type="date" id="exp-date" required>
+            </div>
+            <div class="form-group">
+              <label for="exp-notes">Notes</label>
+              <input type="text" id="exp-notes" placeholder="Optional note">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Category Breakdown</h2>
+        <div id="category-breakdown" class="breakdown-list"></div>
+      </div>
+    </section>
+
+    <!-- Logged Expenses Table -->
+    <section class="card">
+      <div class="table-toolbar">
+        <h2>Expense History</h2>
+        <div class="filter-controls">
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Study">Study</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="search" id="search-input" placeholder="Search item or note...">
+          <button type="button" id="reset-demo-btn" class="btn-outline">Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Personal Expense Tracker &middot; Built with HTML, CSS &amp; JavaScript (localStorage)</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
