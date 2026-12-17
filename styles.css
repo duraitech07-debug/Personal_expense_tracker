@@ -40,13 +40,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 main {
   flex: 1;
+  width: 100%;
+  min-width: 0;
 }
 
 .container {
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 18px;
@@ -90,6 +94,7 @@ main {
   border-radius: 10px;
   padding: 18px;
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .card h2 {
@@ -277,6 +282,8 @@ select {
 }
 
 .table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -375,18 +382,34 @@ th {
 }
 
 @media (max-width: 780px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .two-col,
   .inline-two {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .controls-bar,
+  .budget-inline {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .controls-bar input,
+  .budget-inline input,
+  .budget-inline button,
   .filter-controls,
   .filter-controls input,
-  .filter-controls select {
+  .filter-controls select,
+  .filter-controls button {
     width: 100%;
+    min-width: 0;
   }
 }
